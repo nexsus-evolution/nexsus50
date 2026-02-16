@@ -1,0 +1,492 @@
+/* NEXSUS Platform - Admin Panel CSS */
+/* COMANDO 16: Panel Admin NEXSUS */
+
+.admin-login {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    border: 2px solid #ff6b35;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.admin-panel {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    padding: 30px;
+    border: 2px solid #32ff32;
+    margin-top: 30px;
+}
+
+.admin-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid rgba(50, 255, 50, 0.3);
+    padding-bottom: 20px;
+}
+
+.nav-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #32ff32;
+    border-radius: 15px;
+    padding: 12px 20px;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.nav-btn:hover {
+    background: rgba(50, 255, 50, 0.2);
+    transform: translateY(-2px);
+}
+
+.nav-btn.active {
+    background: linear-gradient(45deg, #32ff32, #00ffff);
+    color: #1a1a2e;
+    box-shadow: 0 4px 15px rgba(50, 255, 50, 0.3);
+}
+
+.admin-content {
+    position: relative;
+}
+
+.admin-section {
+    display: none;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.admin-section.active {
+    display: block;
+}
+
+.admin-section h3 {
+    color: #32ff32;
+    margin-bottom: 25px;
+    text-align: left;
+    font-size: 1.5rem;
+}
+
+/* Gestione Utenti */
+.admin-select {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #32ff32;
+    border-radius: 10px;
+    padding: 10px 15px;
+    color: #ffffff;
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: 300px;
+}
+
+.users-list {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.user-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-left: 4px solid #32ff32;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-info {
+    flex: 1;
+}
+
+.user-name {
+    font-weight: bold;
+    color: #32ff32;
+    margin-bottom: 5px;
+}
+
+.user-details {
+    color: #b0b0b0;
+    font-size: 0.9rem;
+}
+
+.user-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.action-btn {
+    background: linear-gradient(45deg, #4ecdc4, #44a08d);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: #ffffff;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(78, 205, 196, 0.3);
+}
+
+.action-btn.delete {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+}
+
+/* Gestione Territoriali */
+.territoriali-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.territoriale-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 20px;
+    border: 2px solid rgba(50, 255, 50, 0.3);
+    transition: all 0.3s ease;
+}
+
+.territoriale-item:hover {
+    border-color: #32ff32;
+    box-shadow: 0 5px 20px rgba(50, 255, 50, 0.2);
+}
+
+.territoriale-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.territoriale-name {
+    font-weight: bold;
+    color: #32ff32;
+    font-size: 1.1rem;
+}
+
+.territoriale-status {
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.status-available {
+    background: rgba(50, 255, 50, 0.2);
+    color: #32ff32;
+    border: 1px solid #32ff32;
+}
+
+.status-assigned {
+    background: rgba(255, 107, 53, 0.2);
+    color: #ff6b35;
+    border: 1px solid #ff6b35;
+}
+
+.territoriale-info {
+    color: #b0b0b0;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.territoriale-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.assign-btn {
+    background: linear-gradient(45deg, #32ff32, #00ffff);
+    color: #1a1a2e;
+}
+
+.reset-btn {
+    background: linear-gradient(45deg, #ff6b35, #ffa726);
+    color: #ffffff;
+}
+
+.credentials-btn {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: #ffffff;
+}
+
+/* Gestione Contatti, Premi, Pagamenti */
+.contatti-config,
+.premi-config,
+.pagamenti-config {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.config-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 20px;
+    border: 2px solid rgba(0, 255, 255, 0.3);
+}
+
+.config-label {
+    color: #00ffff;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.config-input {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #00ffff;
+    border-radius: 10px;
+    padding: 10px;
+    color: #ffffff;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.config-save {
+    background: linear-gradient(45deg, #00ffff, #32ff32);
+    color: #1a1a2e;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Librerie Media */
+.library-section {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 30px;
+    border: 2px solid rgba(102, 126, 234, 0.3);
+}
+
+.library-section h4 {
+    color: #667eea;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.media-library {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+.media-item {
+    position: relative;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.media-item:hover {
+    border-color: #667eea;
+    transform: translateY(-3px);
+}
+
+.media-preview {
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.media-name {
+    color: #ffffff;
+    font-size: 0.8rem;
+    word-break: break-all;
+    margin-bottom: 8px;
+}
+
+.media-delete {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(255, 107, 107, 0.8);
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    color: #ffffff;
+    font-size: 0.7rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Notifiche Real-time */
+.notifications-list {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.notification-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 4px solid #ff6b35;
+    position: relative;
+    animation: slideIn 0.5s ease-out;
+}
+
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.notification-type {
+    background: rgba(255, 107, 53, 0.2);
+    color: #ff6b35;
+    padding: 4px 8px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.notification-time {
+    color: #b0b0b0;
+    font-size: 0.8rem;
+}
+
+.notification-content {
+    color: #e0e0e0;
+    line-height: 1.5;
+}
+
+.notification-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+.mark-read {
+    background: linear-gradient(45deg, #4ecdc4, #44a08d);
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    color: #ffffff;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.notification-delete {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    color: #ffffff;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+/* Admin Responsive */
+@media (max-width: 768px) {
+    .admin-nav {
+        flex-direction: column;
+    }
+    
+    .nav-btn {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .territoriali-list,
+    .contatti-config,
+    .premi-config,
+    .pagamenti-config {
+        grid-template-columns: 1fr;
+    }
+    
+    .user-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .user-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    
+    .media-library {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-panel {
+        padding: 15px;
+    }
+    
+    .admin-login {
+        padding: 20px;
+    }
+    
+    .territoriale-actions,
+    .notification-actions {
+        flex-direction: column;
+    }
+    
+    .action-btn,
+    .assign-btn,
+    .reset-btn,
+    .credentials-btn {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+}
+
+/* Admin Print Styles */
+@media print {
+    .admin-panel {
+        background: #ffffff;
+        color: #000000;
+        border: 1px solid #000000;
+    }
+    
+    .nav-btn,
+    .action-btn,
+    .assign-btn,
+    .reset-btn,
+    .credentials-btn,
+    .config-save,
+    .mark-read,
+    .notification-delete {
+        display: none;
+    }
+    
+    .admin-section {
+        display: block !important;
+    }
+}

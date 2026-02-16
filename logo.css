@@ -1,0 +1,234 @@
+/* NEXSUS Platform - Logo CSS */
+/* COMANDO 1: LOGO NEXSUS - Vincoli Permanenti */
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.main-logo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    animation: logoEntrance 2s ease-out;
+}
+
+.logo-x {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #32ff32;
+    text-shadow: 
+        0 0 10px #32ff32,
+        0 0 20px #32ff32,
+        0 0 30px #32ff32;
+    animation: waveColors 3s ease-in-out infinite;
+    position: relative;
+    z-index: 11;
+}
+
+.logo-nexsus {
+    font-size: 4rem;
+    font-weight: bold;
+    background: linear-gradient(45deg, #32ff32, #00ffff, #32ff32);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: hola 4s ease-in-out infinite;
+    position: relative;
+    z-index: 11;
+    letter-spacing: 3px;
+}
+
+/* Animazioni Logo - VINCOLI PERMANENTI */
+@keyframes waveColors {
+    0%, 100% {
+        color: #32ff32;
+        text-shadow: 
+            0 0 10px #32ff32,
+            0 0 20px #32ff32,
+            0 0 30px #32ff32;
+        transform: scale(1) rotate(0deg);
+    }
+    25% {
+        color: #00ffff;
+        text-shadow: 
+            0 0 10px #00ffff,
+            0 0 20px #00ffff,
+            0 0 30px #00ffff;
+        transform: scale(1.1) rotate(5deg);
+    }
+    50% {
+        color: #32ff32;
+        text-shadow: 
+            0 0 15px #32ff32,
+            0 0 25px #32ff32,
+            0 0 35px #32ff32;
+        transform: scale(1.05) rotate(-3deg);
+    }
+    75% {
+        color: #00ffff;
+        text-shadow: 
+            0 0 12px #00ffff,
+            0 0 22px #00ffff,
+            0 0 32px #00ffff;
+        transform: scale(1.08) rotate(2deg);
+    }
+}
+
+@keyframes hola {
+    0%, 100% {
+        background-position: 0% 50%;
+        transform: translateY(0px) scale(1);
+        filter: hue-rotate(0deg);
+    }
+    25% {
+        background-position: 100% 50%;
+        transform: translateY(-10px) scale(1.05);
+        filter: hue-rotate(90deg);
+    }
+    50% {
+        background-position: 50% 100%;
+        transform: translateY(-5px) scale(1.02);
+        filter: hue-rotate(180deg);
+    }
+    75% {
+        background-position: 0% 100%;
+        transform: translateY(-8px) scale(1.03);
+        filter: hue-rotate(270deg);
+    }
+}
+
+@keyframes logoEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.5);
+    }
+    50% {
+        opacity: 0.7;
+        transform: translateY(-10px) scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Effetti aggiuntivi logo */
+.main-logo::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    right: -20px;
+    bottom: -20px;
+    background: radial-gradient(circle, rgba(50, 255, 50, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: logoGlow 3s ease-in-out infinite alternate;
+    z-index: -1;
+}
+
+@keyframes logoGlow {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.3;
+    }
+    100% {
+        transform: scale(1.2);
+        opacity: 0.7;
+    }
+}
+
+/* Responsive Logo */
+@media (max-width: 768px) {
+    .main-logo {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .logo-x, .logo-nexsus {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-x, .logo-nexsus {
+        font-size: 2.5rem;
+    }
+    
+    .logo-container {
+        padding: 40px 10px;
+    }
+}
+
+/* Hover effects */
+.main-logo:hover .logo-x {
+    animation-duration: 1.5s;
+    transform: scale(1.1);
+}
+
+.main-logo:hover .logo-nexsus {
+    animation-duration: 2s;
+    transform: scale(1.05);
+}
+
+/* Logo particles effect */
+.logo-x::after,
+.logo-nexsus::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(50, 255, 50, 0.1) 0%, transparent 50%);
+    animation: particles 4s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes particles {
+    0%, 100% {
+        transform: rotate(0deg) scale(1);
+        opacity: 0;
+    }
+    50% {
+        transform: rotate(180deg) scale(1.5);
+        opacity: 0.5;
+    }
+}
+
+/* Logo accessibility */
+.main-logo {
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.main-logo:focus {
+    outline: 2px solid #32ff32;
+    outline-offset: 10px;
+}
+
+/* Logo performance optimization */
+.logo-x, .logo-nexsus {
+    will-change: transform, color, text-shadow;
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+/* Logo print styles */
+@media print {
+    .logo-x, .logo-nexsus {
+        color: #000000 !important;
+        text-shadow: none !important;
+        animation: none !important;
+    }
+    
+    .main-logo::before {
+        display: none;
+    }
+}

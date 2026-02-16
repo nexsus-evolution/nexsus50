@@ -1,0 +1,248 @@
+/* NEXSUS Platform - Matrix Animation CSS */
+/* COMANDO 2: ANIMAZIONE MATRIX - Vincoli Permanenti */
+
+#matrix-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+    background: #0a0a0a;
+}
+
+/* Matrix container styles */
+.matrix-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Matrix character styles */
+.matrix-char {
+    position: absolute;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    color: #32ff32;
+    text-shadow: 0 0 5px #32ff32;
+    animation: matrixFall linear infinite;
+    pointer-events: none;
+    user-select: none;
+}
+
+.matrix-char.cyan {
+    color: #00ffff;
+    text-shadow: 0 0 5px #00ffff;
+}
+
+/* Matrix falling animation - VINCOLI PERMANENTI */
+@keyframes matrixFall {
+    0% {
+        transform: translateY(-100vh);
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+/* Matrix trail effect */
+.matrix-trail {
+    position: absolute;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    pointer-events: none;
+    user-select: none;
+}
+
+.matrix-trail-1 {
+    color: rgba(50, 255, 50, 0.8);
+    text-shadow: 0 0 3px rgba(50, 255, 50, 0.8);
+}
+
+.matrix-trail-2 {
+    color: rgba(50, 255, 50, 0.6);
+    text-shadow: 0 0 2px rgba(50, 255, 50, 0.6);
+}
+
+.matrix-trail-3 {
+    color: rgba(50, 255, 50, 0.4);
+    text-shadow: 0 0 1px rgba(50, 255, 50, 0.4);
+}
+
+.matrix-trail-4 {
+    color: rgba(50, 255, 50, 0.2);
+}
+
+.matrix-trail-cyan-1 {
+    color: rgba(0, 255, 255, 0.8);
+    text-shadow: 0 0 3px rgba(0, 255, 255, 0.8);
+}
+
+.matrix-trail-cyan-2 {
+    color: rgba(0, 255, 255, 0.6);
+    text-shadow: 0 0 2px rgba(0, 255, 255, 0.6);
+}
+
+.matrix-trail-cyan-3 {
+    color: rgba(0, 255, 255, 0.4);
+    text-shadow: 0 0 1px rgba(0, 255, 255, 0.4);
+}
+
+.matrix-trail-cyan-4 {
+    color: rgba(0, 255, 255, 0.2);
+}
+
+/* Matrix glow effects */
+.matrix-glow {
+    position: absolute;
+    width: 2px;
+    height: 100vh;
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(50, 255, 50, 0.1) 20%,
+        rgba(50, 255, 50, 0.3) 50%,
+        rgba(50, 255, 50, 0.1) 80%,
+        transparent 100%
+    );
+    animation: matrixGlow 3s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.matrix-glow.cyan {
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 255, 255, 0.1) 20%,
+        rgba(0, 255, 255, 0.3) 50%,
+        rgba(0, 255, 255, 0.1) 80%,
+        transparent 100%
+    );
+}
+
+@keyframes matrixGlow {
+    0% {
+        opacity: 0.3;
+        transform: scaleY(0.8);
+    }
+    100% {
+        opacity: 0.8;
+        transform: scaleY(1.2);
+    }
+}
+
+/* Matrix performance optimizations */
+.matrix-char,
+.matrix-trail,
+.matrix-glow {
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+/* Matrix responsive adjustments */
+@media (max-width: 768px) {
+    .matrix-char {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .matrix-char {
+        font-size: 10px;
+    }
+}
+
+/* Matrix accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .matrix-char,
+    .matrix-trail,
+    .matrix-glow {
+        animation-duration: 10s;
+        animation-timing-function: linear;
+    }
+}
+
+/* Matrix print styles */
+@media print {
+    #matrix-canvas,
+    .matrix-container,
+    .matrix-char,
+    .matrix-trail,
+    .matrix-glow {
+        display: none !important;
+    }
+}
+
+/* Matrix high contrast mode */
+@media (prefers-contrast: high) {
+    .matrix-char {
+        color: #00ff00;
+        text-shadow: none;
+    }
+    
+    .matrix-char.cyan {
+        color: #00ffff;
+        text-shadow: none;
+    }
+}
+
+/* Matrix canvas specific styles */
+#matrix-canvas {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+/* Matrix overlay for better text readability */
+.matrix-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        circle at center,
+        transparent 0%,
+        rgba(26, 26, 46, 0.1) 50%,
+        rgba(26, 26, 46, 0.3) 100%
+    );
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Matrix loading state */
+.matrix-loading {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #32ff32;
+    font-family: 'Courier New', monospace;
+    font-size: 1.2rem;
+    text-shadow: 0 0 10px #32ff32;
+    z-index: 10;
+    animation: matrixPulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes matrixPulse {
+    0% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+}
